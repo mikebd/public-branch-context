@@ -64,7 +64,9 @@
 - Parent: none.
 - Depends on: WP-001.
 - Status: complete.
-- Plans: [003 — Branch Context repository update support](plans/003-branch-context-repository-update-support.md).
+- Plans: [003 — Branch Context repository update support](plans/003-branch-context-repository-update-support.md),
+  [004 — Distinguish empty Git markers from broken worktrees](plans/004-distinguish-empty-git-markers.md),
+  [005 — Fix CodeRabbit preflight and fetch findings](plans/005-fix-coderabbit-preflight-and-fetch.md).
 - Scope: `pull-trunk-branches` feature, supporting tests, and documentation.
 
 ## History

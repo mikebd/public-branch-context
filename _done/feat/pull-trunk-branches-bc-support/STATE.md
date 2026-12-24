@@ -168,3 +168,51 @@ independently reviewed, and v0.1.7 is locked on the feature branch.
   wheel builds and the Git-tagged install smoke test. Both commits are on
   the remote feature branch. Moved this Branch Context to the done lane at
   the user's request.
+- Completed the [approved preflight follow-up](plans/004-distinguish-empty-git-markers.md).
+  Discovery now skips empty Git marker directories and reports Git's
+  diagnostics for invalid repositories. Locked Python 3.13.11 `make all`
+  passed Ruff, Pyright and all 240 tests. A broad preflight from the source
+  checkout directory omitted the empty-marker error, reported the stale
+  linked-worktree pointer and retained the dirty Buds target error. The
+  edited feature worktree and its Branch Context also registered as dirty.
+  The preflight probe intercepted Git commands before any remote operation.
+- Junie independently reviewed the preflight follow-up against plan 004 in
+  one Gemini Helium High-effort round, session `session-261223-224134-1d0w`,
+  estimated at 0.238549 JetBrains AI credits. F-001 (low) identified missing
+  regression coverage for a Git marker symlink to an empty directory. Added
+  a test confirming that this layout still blocks preflight. F-002 (nit)
+  identified a stale comment about enclosing worktree discovery. Clarified
+  that search skips empty marker directories. Junie found no behavioral
+  defects. The test and comment were adjusted after the review and verified
+  locally with locked Python 3.13.11 `make all` (Ruff, Pyright, 241 tests).
+- Started the [approved CodeRabbit follow-up](plans/005-fix-coderabbit-preflight-and-fetch.md)
+  for WP-002 at product commit `951f97b`.
+- Implemented both CodeRabbit fixes. Discovery now warns when an incidental
+  directory cannot be inspected and no Git marker is visible. Search roots,
+  apparent repositories, required worktrees, and other unexpected scan errors
+  retain the global gate. Updated the README and ADR 0001 Decision section.
+- Dry-run and real updates now use the full branch ref and require an exact
+  remote advertisement. A disposable remote reproduced Git matching a tag
+  whose name ends in the full branch ref. Added coverage for the absent branch
+  and for a branch deleted between lookup and fetch. The latter defect could
+  integrate a distinct tag commit in real mode, so a fetched tip that differs
+  from the initial advertisement is now used only when a fresh lookup confirms
+  it as the exact branch tip. The stable-tip path needs no additional lookup.
+- Final locked Python 3.13.11 `make all` passed with clean Ruff, zero Pyright
+  errors, and 251 pytest tests. The disposable repositories verified equivalent
+  branch selection in dry-run and real mode, dry-run state preservation, and
+  rejection of an unverified fetched tip. Permission tests exercised the
+  warning, blocking, and unsearchable-entry paths under real permissions.
+  Product and Branch Context whitespace checks passed.
+- Junie independently reviewed plan 005 over three rounds with Gemini Helium
+  at High effort in session `session-261223-225906-rr84` for an estimated total
+  of 0.674937 JetBrains AI credits. Round one reported no material findings.
+  Round two confirmed the exact-advertisement fix and identified the fetch
+  race as an edge case. Rated it low after reproducing the wrong-tip update,
+  fixed it, and added regression coverage. Round three verified the fix and
+  found no remaining material issues. Dismissed optional mocked-stat,
+  invalid-marker, and isolated fetch-rejection tests because existing tests
+  exercise the relevant behavior and the reproduced regression. Junie reviewed
+  the complete inline patch and source after an aggregated diff truncation in
+  round one, and verified per-file diffs in subsequent rounds. Validation was
+  run locally outside Junie. The reviewed patch is local and uncommitted.
